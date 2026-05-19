@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-cream text-bark font-body;
+    min-height: 100dvh;
+  }
+
+  h1, h2, h3, h4, h5 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  img, video {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-cream-dark; }
+  ::-webkit-scrollbar-thumb { @apply bg-border rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-bark-light; }
+
+  /* Focus ring */
+  :focus-visible {
+    outline: 2px solid theme('colors.terracotta.DEFAULT');
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Selection */
+  ::selection {
+    background: theme('colors.gold.DEFAULT');
+    color: white;
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-16 md:py-24 lg:py-32;
+  }
+
+  .shimmer-bg {
+    background: linear-gradient(
+      90deg,
+      theme('colors.border.DEFAULT') 25%,
+      theme('colors.cream.DEFAULT') 50%,
+      theme('colors.border.DEFAULT') 75%
+    );
+    background-size: 400% 100%;
+    @apply animate-shimmer;
+  }
+
+  /* Typography helpers */
+  .text-hero { @apply font-display font-light; font-size: clamp(2.5rem, 7vw, 7rem); line-height: 1.05; letter-spacing: -0.02em; }
+  .text-display { @apply font-display font-light; font-size: clamp(1.8rem, 4vw, 3.5rem); line-height: 1.1; }
+  .text-section-heading { @apply font-display font-medium; font-size: clamp(1.5rem, 3vw, 2.5rem); line-height: 1.15; }
+  .text-label { @apply font-body text-xs font-medium tracking-widest uppercase; }
+  .text-price { @apply font-body font-semibold text-bark; }
+  .text-price-sale { @apply text-terracotta font-semibold; }
+  .text-price-original { @apply line-through text-bark-light; }
+
+  /* Card hover */
+  .card-hover {
+    @apply transition-all duration-300 ease-out;
+  }
+  .card-hover:hover {
+    @apply shadow-card-hover -translate-y-1;
+  }
+
+  /* Button base */
+  .btn-base {
+    @apply inline-flex items-center justify-center gap-2 font-body font-medium tracking-wide transition-all duration-200 ease-out select-none;
+    @apply focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2;
+    @apply disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  .text-balance { text-wrap: balance; }
+
+  .bg-glass {
+    @apply bg-cream/80 backdrop-blur-md;
+  }
+
+  .border-hairline {
+    @apply border border-border;
+  }
+
+  /* Gradient overlays */
+  .overlay-bottom-30 {
+    background: linear-gradient(to top, rgba(26,18,8,0.75) 0%, rgba(26,18,8,0.3) 35%, transparent 60%);
+  }
+  .overlay-soft {
+    background: linear-gradient(to bottom, transparent 50%, rgba(26,18,8,0.5) 100%);
+  }
+}
